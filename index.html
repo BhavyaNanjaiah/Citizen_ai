@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aarogya AI Module 1</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Module context">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div>
+            <h1>Aarogya AI</h1>
+            <p>Citizen Health AI</p>
+          </div>
+        </div>
+
+        <div class="mini-map">
+          <canvas id="districtCanvas" width="280" height="180" aria-label="District outreach map"></canvas>
+        </div>
+
+        <section class="sarvam-panel" aria-label="Sarvam API settings">
+          <div class="panel-title-row">
+            <h2>Sarvam API</h2>
+            <span id="apiStatus">Not connected</span>
+          </div>
+
+          <div class="field-group inverted">
+            <label for="sarvamKeyInput">API subscription key</label>
+            <input id="sarvamKeyInput" type="password" autocomplete="off" placeholder="Paste Sarvam key">
+          </div>
+
+          <div class="field-row compact">
+            <button id="saveSarvamKey" class="light-button" type="button">Save Key</button>
+            <button id="clearSarvamKey" class="light-button" type="button">Clear</button>
+          </div>
+
+          <div class="field-row compact">
+            <div class="field-group inverted">
+              <label for="sarvamLanguageInput">Voice language</label>
+              <select id="sarvamLanguageInput">
+                <option value="en-IN">English</option>
+                <option value="ta-IN">Tamil</option>
+                <option value="kn-IN">Kannada</option>
+              </select>
+            </div>
+            <div class="field-group inverted">
+              <label for="sarvamSpeakerInput">Speaker</label>
+              <select id="sarvamSpeakerInput">
+                <option value="shubh">Shubh</option>
+                <option value="anushka">Anushka</option>
+                <option value="kavitha">Kavitha</option>
+                <option value="manan">Manan</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="check-row inverted" for="liveAnswerInput">
+            <input id="liveAnswerInput" type="checkbox" checked>
+            <span>Use Sarvam Chat answers</span>
+          </label>
+        </section>
+
+        <div class="status-grid">
+          <div>
+            <span>Module</span>
+            <strong>Module 1</strong>
+          </div>
+          <div>
+            <span>User</span>
+            <strong>Citizen</strong>
+          </div>
+          <div>
+            <span>Language</span>
+            <strong id="languageState">English</strong>
+          </div>
+          <div>
+            <span>Logs</span>
+            <strong id="logCount">0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Powered by Sarvam AI</p>
+            <h2>Rural Health Service Desk</h2>
+          </div>
+          <div class="session-pill" id="sessionId"></div>
+        </header>
+
+        <section class="task-strip" aria-label="Task selector">
+          <button class="task-button active" data-task="hospital" type="button">Hospitals</button>
+          <button class="task-button" data-task="scheme" type="button">Schemes</button>
+          <button class="task-button" data-task="appointment" type="button">OPD</button>
+          <button class="task-button" data-task="maternal" type="button">Maternal</button>
+        </section>
+
+        <section class="content-grid">
+          <section class="task-workspace" aria-label="Citizen task forms">
+            <article class="task-card active" data-panel="hospital">
+              <div class="task-card-head">
+                <span class="task-number">1</span>
+                <div>
+                  <h3>Hospital Navigation</h3>
+                  <p>Find the nearest PHC, CHC, or district hospital.</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="villageInput">Village or taluk</label>
+                  <input id="villageInput" type="text" value="Vangal">
+                </div>
+                <div class="field-group">
+                  <label for="facilityTypeInput">Facility level</label>
+                  <select id="facilityTypeInput">
+                    <option>Nearest available</option>
+                    <option>PHC</option>
+                    <option>CHC</option>
+                    <option>District hospital</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="primary-action" type="button" data-run-task="hospital">Find Facility</button>
+            </article>
+
+            <article class="task-card" data-panel="scheme">
+              <div class="task-card-head">
+                <span class="task-number blue">2</span>
+                <div>
+                  <h3>Scheme Eligibility Check</h3>
+                  <p>Check AB-PMJAY or CMCHIS using required citizen details.</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="schemeInput">Scheme</label>
+                  <select id="schemeInput">
+                    <option>AB-PMJAY</option>
+                    <option>CMCHIS</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="stateInput">State</label>
+                  <select id="stateInput">
+                    <option>Tamil Nadu</option>
+                    <option>Karnataka</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="cardInput">Ration card</label>
+                  <select id="cardInput">
+                    <option>Priority</option>
+                    <option>Non-priority</option>
+                    <option>Unknown</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="incomeInput">Annual income</label>
+                  <input id="incomeInput" type="number" min="0" step="10000" value="200000">
+                </div>
+              </div>
+
+              <label class="check-row" for="seccInput">
+                <input id="seccInput" type="checkbox" checked>
+                <span>SECC listed family</span>
+              </label>
+
+              <button class="primary-action" type="button" data-run-task="scheme">Check Eligibility</button>
+            </article>
+
+            <article class="task-card" data-panel="appointment">
+              <div class="task-card-head">
+                <span class="task-number amber">3</span>
+                <div>
+                  <h3>Appointment Booking</h3>
+                  <p>Collect facility, department, and preferred OPD date.</p>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="appointmentFacilityInput">Preferred facility</label>
+                <input id="appointmentFacilityInput" type="text" value="PHC">
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="departmentInput">Department</label>
+                  <select id="departmentInput">
+                    <option>General medicine</option>
+                    <option>Obstetrics</option>
+                    <option>Pediatrics</option>
+                    <option>Fever clinic</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="dateInput">Preferred date</label>
+                  <input id="dateInput" type="date">
+                </div>
+              </div>
+
+              <button class="primary-action" type="button" data-run-task="appointment">Book OPD</button>
+            </article>
+
+            <article class="task-card" data-panel="maternal">
+              <div class="task-card-head">
+                <span class="task-number rose">4</span>
+                <div>
+                  <h3>Maternal Health and NHM Reminders</h3>
+                  <p>Support ANC, immunization, JSY, and PMMVY requests.</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="maternalTopicInput">Topic</label>
+                  <select id="maternalTopicInput">
+                    <option>ANC checkup</option>
+                    <option>Child immunization</option>
+                    <option>JSY benefit</option>
+                    <option>PMMVY instalment</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="weeksInput">Weeks until next visit</label>
+                  <input id="weeksInput" type="number" min="1" max="40" value="4">
+                </div>
+              </div>
+
+              <label class="check-row" for="reminderInput">
+                <input id="reminderInput" type="checkbox" checked>
+                <span>Offer reminder 2 days before</span>
+              </label>
+
+              <button class="primary-action" type="button" data-run-task="maternal">Create Reminder Response</button>
+            </article>
+          </section>
+
+          <section class="chat-panel" aria-label="Conversation">
+            <div class="chat-header">
+              <div>
+                <span class="live-dot" aria-hidden="true"></span>
+                <strong>Voice assistant preview</strong>
+              </div>
+              <div class="chat-actions">
+                <button id="speakLast" class="ghost-button" type="button">Speak</button>
+                <button id="translateLast" class="ghost-button" type="button">Translate</button>
+                <button id="clearChat" class="ghost-button" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+            <div class="voice-row">
+              <div class="record-controls">
+                <button id="startRecording" class="ghost-button" type="button">Start Mic</button>
+                <button id="stopRecording" class="ghost-button" type="button" disabled>Stop</button>
+                <span id="recordingStatus">Ready</span>
+              </div>
+              <div class="upload-controls">
+                <input id="audioInput" type="file" accept="audio/*">
+                <button id="transcribeAudio" class="ghost-button" type="button">Transcribe</button>
+              </div>
+            </div>
+
+            <form id="chatForm" class="composer">
+              <input id="userInput" name="userInput" autocomplete="off" placeholder="Type a citizen request" required>
+              <button type="submit">Send</button>
+            </form>
+          </section>
+        </section>
+
+        <footer class="utility-bar">
+          <button id="downloadLogs" class="wide-button" type="button">Download Logs</button>
+        </footer>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

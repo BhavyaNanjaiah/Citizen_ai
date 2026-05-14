@@ -1,0 +1,2 @@
+# This production-ready local build uses only Python standard library modules.
+# Keep this file for deployment platforms that expect a requirements file.
